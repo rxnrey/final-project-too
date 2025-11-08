@@ -1,0 +1,93 @@
+.note-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;     /* keep card anchored from top for taller card */
+  justify-content: center;   
+  min-height: 100vh;
+  padding: 48px 32px;          /* more vertical and horizontal breathing room */
+  background-color: lightgrey;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* centered white card */
+.note-content {
+  width: 100%;
+  max-width: 680;           /* increased from 680px to 1100px */
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 36px;               /* increased internal padding */
+  border-radius: 10px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.09);
+  box-sizing: border-box;
+}
+/* make the form use the card width and remove extra outer padding */
+.note-content form {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;                   /* spacing between inputs */
+  box-sizing: border-box;
+}
+
+/* Match your app's form styling (inputs full width) */
+.note-content input,
+.note-content textarea {
+  width: 90vw;         /* 90% of viewport width */
+  max-width: 1400px;   /* cap at a reasonable maximum */
+  padding: 32px;
+  font-size: 18px;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  border: 1px solid #d0d7de;
+  box-sizing: border-box;
+}
+
+/* please make buttons to be under content  */
+.edit-buttons {
+  display: flex;
+  gap: 8px;
+  justify-content: center; 
+  position: inherit;
+  margin-top: 10px;
+}
+
+/* keep visual button styles but do not change positioning semantics */
+.note-content button {
+  width: auto;
+  min-width: 100px;
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  background-color: rgb(64, 154, 184);
+  color: white;
+  cursor: pointer;
+}
+
+/* Back button fixed to bottom-right of viewport (outside the card) */
+.back-button {
+  position: fixed; /* fixed so it stays in corner of viewport */
+  right: 20px;
+  bottom: 20px;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  min-width: 100px;
+  background-color: rgb(64, 154, 184);
+  color: white;
+  cursor: pointer;
+  z-index: 999;
+}
+
+.back-button:hover {
+  background-color: rgb(106, 175, 198);
+}
+
+/* disabled state hint */
+.note-content button:disabled,
+.back-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}

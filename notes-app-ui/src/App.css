@@ -1,0 +1,260 @@
+/* ------------------------------
+   Global
+------------------------------ */
+body {
+  margin: 0;
+  background-color: lightgrey;
+  font-family: sans-serif;
+}
+
+/* ------------------------------
+   Layout Containers
+------------------------------ */
+.app-container {
+  display: grid;
+  grid-template-rows: auto 1fr; /* header + body */
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+  min-height: calc(100vh - 40px);
+  box-sizing: border-box;
+}
+
+.notes-header {
+  display: flex;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 25px 25px 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Body container for notes grid */
+.grid-container {
+  padding: 25px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* ------------------------------
+   Sidebar
+------------------------------ */
+.sidebar-container {
+  background-color: #fff;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+@media (min-width: 250px) {
+  .sidebar-container {
+    min-width: 200px;
+  }
+}
+
+/* ------------------------------
+   Buttons
+------------------------------ */
+.create-note-button,
+.back-projects-button {
+  background-color: rgb(64, 154, 184);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.create-note-button:hover,
+.back-projects-button:hover {
+  background-color: rgb(106, 175, 198);
+}
+
+.notes-header button {
+  font-size: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #888;
+}
+
+.notes-header button:hover {
+  color: red;
+}
+
+/* ------------------------------
+   Notes Grid
+------------------------------ */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+  align-items: start;
+}
+
+@media (min-width: 100px) {
+  .notes-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .notes-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ------------------------------
+   Note Card
+------------------------------ */
+.note-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background-color: #fff;
+  border: 2px solid #e1e5e9;
+  border-radius: 12px;
+  min-height: 100px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.note-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  border-color: rgb(64, 154, 184);
+  background-color: #f8fbff;
+}
+
+/* Delete button inside note */
+.edit-buttons {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  color: #333;
+  border-radius: 0 12px 0 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.edit-buttons:hover {
+  background-color: #f8d7da;
+  color: #dc3545;
+}
+
+.edit-buttons:active {
+  background-color: #f5c2c7;
+  color: #c82333;
+}
+
+.delete-note-btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  font-size: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px 12px;
+  z-index: 10;
+  color: #333;
+  border-radius: 0 12px 0 8px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.delete-note-btn:hover {
+  background-color: #f8d7da;
+  color: #dc3545;
+}
+
+.delete-note-btn:active {
+  background-color: #f5c2c7;
+  color: #c82333;
+}
+
+/* ------------------------------
+   Text Content
+------------------------------ */
+.note-title {
+  margin: 0 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.note-content {
+  margin: 0;
+  font-size: 13px;
+  color: #6c757d;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+h2 {
+  margin: 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+p {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: pre-wrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------
+   Forms
+------------------------------ */
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+textarea,
+input {
+  border-radius: 5px;
+  border: 1px solid black;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.note-form button {
+  border-radius: 5px;
+  background-color: rgb(64, 154, 184);
+  border: none;
+  padding: 10px;
+  font-size: 16px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.note-form button:hover {
+  background-color: rgb(106, 175, 198);
+}
